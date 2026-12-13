@@ -215,14 +215,23 @@ export default function GripPage() {
               <p className="text-sm font-semibold uppercase tracking-wide text-blue-700 mb-3">Get started</p>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Install the Grip CLI</h2>
               <p className="text-gray-600 text-lg">
-                Install Rust and Cargo with <a className="text-blue-700 underline" href="https://rustup.rs/">rustup</a>,
-                then install Grip from its public source repository.
+                Download a prebuilt CLI for macOS or Linux, or install the Windows build from PowerShell. No Rust toolchain is required.
               </p>
             </div>
-            <CodeBlock
-              language="Install with Cargo"
-              code="cargo install --git https://github.com/rpc-ag/grip grip --bin grip --locked\ngrip --help"
-            />
+            <div className="space-y-5">
+              <CodeBlock
+                language="macOS or Linux"
+                code="curl -fsSL https://raw.githubusercontent.com/rpc-ag/grip/main/scripts/install.sh | sh"
+              />
+              <CodeBlock
+                language="Windows PowerShell"
+                code="irm https://raw.githubusercontent.com/rpc-ag/grip/main/scripts/install.ps1 | iex"
+              />
+            </div>
+            <p className="mt-4 text-sm text-gray-500">
+              Prefer building from source? Install Rust and Cargo with <a className="text-blue-700 underline" href="https://rustup.rs/">rustup</a>,
+              then run <code>cargo install --git https://github.com/rpc-ag/grip grip --bin grip --locked</code>.
+            </p>
             <div className="mt-8 grid md:grid-cols-2 gap-6">
               <div className="rounded-xl border border-gray-200 p-6">
                 <h3 className="font-bold text-gray-900 mb-2">Run a local quickstart</h3>
