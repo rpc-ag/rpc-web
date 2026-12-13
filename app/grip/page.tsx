@@ -40,7 +40,7 @@ const FLOW_STEPS = [
     step: "05",
     title: "Edge Routing",
     description:
-      "The edge issues a public URL pattern (<id>.<base><path>) and immediately forwards inbound traffic to your local port.",
+      "The edge routes the wildcard hostname to its configured upstream. The current relay requires the edge to reach that upstream directly.",
   },
 ];
 
@@ -138,7 +138,7 @@ export default function GripPage() {
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="max-w-2xl animate-rise-up">
                 <div className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold tracking-wide uppercase mb-6 border border-blue-100">
-                  v1.0 is Live
+                  Open Alpha
                 </div>
 
                 <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900 tracking-tight mb-6 leading-[1.1]">
@@ -149,8 +149,8 @@ export default function GripPage() {
                 </h1>
 
                 <p className="text-xl text-gray-600 mb-10">
-                  Grip is built for developers who need to quickly share local apps. Run a single command, get a public
-                  URL, and keep the option to self-host edge + control-plane when your team needs deeper control.
+                  Grip is an open-source, self-hosted tunneling system in active alpha. Install the Rust CLI, run a
+                  local edge, and inspect the control API and tunnel flow.
                 </p>
 
                 <a
@@ -160,6 +160,12 @@ export default function GripPage() {
                   className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-md font-semibold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                 >
                   View Source Code
+                </a>
+                <a
+                  href="#install"
+                  className="inline-flex items-center ml-3 border border-gray-300 hover:border-blue-400 text-gray-800 px-6 py-3 rounded-md font-semibold transition-all"
+                >
+                  Install Grip
                 </a>
               </div>
 
@@ -172,11 +178,10 @@ export default function GripPage() {
                 </div>
                 <div className="p-6 font-mono text-sm space-y-4">
                   <div>
-                    <span className="text-blue-600">❯</span> <span className="text-gray-900">export GRIP_SEED_TOKEN=&quot;sk_test_123&quot;</span>
+                    <span className="text-blue-600">❯</span> <span className="text-gray-900">grip login --token &lt;ACCESS_TOKEN&gt;</span>
                   </div>
                   <div>
-                    <span className="text-blue-600">❯</span> <span className="text-gray-900">grip login --token $GRIP_SEED_TOKEN</span>
-                    <p className="text-gray-500 mt-1">✓ Token validated and persisted to ~/.grip/token</p>
+                    <span className="text-gray-500">Hosted edge access requires an issued token.</span>
                   </div>
                   <div>
                     <span className="text-blue-600">❯</span> <span className="text-gray-900">grip http 8080</span>
@@ -188,7 +193,7 @@ export default function GripPage() {
                       <div className="grid grid-cols-[100px_1fr] gap-2 mt-2">
                         <span className="text-gray-500">Session:</span> <span>online</span>
                         <span className="text-gray-500">Forwarding:</span>{" "}
-                        <span className="text-blue-600">https://t-8f2a.rpc.ag/ -&gt; localhost:8080</span>
+                        <span className="text-blue-600">https://&lt;tunnel-id&gt;.example.test/ -&gt; localhost:8080</span>
                         <span className="text-gray-500">Connections:</span> <span>0 active</span>
                       </div>
                     </div>
@@ -201,6 +206,53 @@ export default function GripPage() {
           <div className="absolute top-0 left-1/2 w-full -translate-x-1/2 h-full z-0 pointer-events-none opacity-40">
             <div className="absolute top-20 left-1/4 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl animate-blob" />
             <div className="absolute top-20 right-1/4 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000" />
+          </div>
+        </section>
+
+        <section id="install" className="py-20 bg-white border-y border-gray-200">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <p className="text-sm font-semibold uppercase tracking-wide text-blue-700 mb-3">Get started</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Install the Grip CLI</h2>
+              <p className="text-gray-600 text-lg">
+                Install Rust and Cargo with <a className="text-blue-700 underline" href="https://rustup.rs/">rustup</a>,
+                then install Grip from its public source repository.
+              </p>
+            </div>
+            <CodeBlock
+              language="Install with Cargo"
+              code="cargo install --git https://github.com/rpc-ag/grip --bin grip\ngrip --help"
+            />
+            <div className="mt-8 grid md:grid-cols-2 gap-6">
+              <div className="rounded-xl border border-gray-200 p-6">
+                <h3 className="font-bold text-gray-900 mb-2">Run a local quickstart</h3>
+                <p className="text-gray-600 mb-4">
+                  Start a development edge with Docker Compose and follow the local routing check.
+                </p>
+                <a
+                  className="text-blue-700 underline font-semibold"
+                  href="https://github.com/rpc-ag/grip/blob/main/docs/quickstart-one-minute.md"
+                >
+                  Open the quickstart
+                </a>
+              </div>
+              <div className="rounded-xl border border-gray-200 p-6">
+                <h3 className="font-bold text-gray-900 mb-2">Self-host the edge</h3>
+                <p className="text-gray-600 mb-4">
+                  Configure a server, wildcard DNS, and TLS. Hosted edge credentials are issued separately.
+                </p>
+                <a
+                  className="text-blue-700 underline font-semibold"
+                  href="https://github.com/rpc-ag/grip/blob/main/docs/production-deployment-guide.md"
+                >
+                  Open the deployment guide
+                </a>
+              </div>
+            </div>
+            <p className="mt-6 text-sm text-gray-500">
+              Alpha limitation: the edge must be able to reach the client relay directly. The current relay path does
+              not support arbitrary clients behind NAT, so hosted `grip http` forwarding is not ready for general use.
+            </p>
           </div>
         </section>
 
@@ -237,20 +289,17 @@ export default function GripPage() {
               <div className="lg:sticky lg:top-24 space-y-6">
                 <CodeBlock
                   language="bash (Server)"
-                  code={`# 1. Start edge
-$ docker run -p 80:80 -p 443:443 \\
-    -e GRIP_SEED_TOKEN="sk_live_xyz" \\
-    rpc-ag/grip-edge:latest`}
+                  code={`# Start a local edge from the source checkout
+$ cp .env.sample .env
+$ docker compose up --build -d`}
                 />
                 <CodeBlock
-                  language="bash (Local Operator)"
-                  code={`# 2. Authenticate
-$ grip login --token sk_live_xyz
-✓ Login successful
+                  language="bash (Local CLI)"
+                  code={`# Development token from .env.sample
+$ grip login --token dev-token
 
-# 3. Expose local port 3000
-$ grip http 3000
-Tunnel created: https://app-123.rpc.ag/`}
+# Start the CLI relay for a local service
+$ grip http 3000`}
                 />
               </div>
             </div>
@@ -287,11 +336,10 @@ Tunnel created: https://app-123.rpc.ag/`}
                 <span className="w-8 h-8 rounded-full bg-orange-100 border border-orange-200 text-orange-600 text-sm font-bold flex items-center justify-center">
                   !
                 </span>
-                <h2 className="text-2xl font-bold text-gray-900">Production Constraints (v1.0)</h2>
+                <h2 className="text-2xl font-bold text-gray-900">Alpha limitations</h2>
               </div>
               <p className="text-gray-600 mb-6 max-w-2xl leading-relaxed">
-                We believe in transparent engineering. While Grip is built on robust, battle-tested domain modules, the
-                current production wiring has specific behavioral constraints you should plan for:
+                Grip is in alpha. These are the main implementation limits to know before testing:
               </p>
               <ul className="space-y-4">
                 <li className="flex gap-3 text-gray-700 items-start">
@@ -305,6 +353,15 @@ Tunnel created: https://app-123.rpc.ag/`}
                     ✓
                   </span>
                   <span>The shared wildcard endpoint flow is the primary routing path today.</span>
+                </li>
+                <li className="flex gap-3 text-gray-700 items-start">
+                  <span className="mt-1 w-5 h-5 rounded-full bg-orange-100 text-orange-600 text-xs font-bold flex items-center justify-center">
+                    !
+                  </span>
+                  <span>
+                    The current edge forwards to a fixed reachable host and port. It cannot yet reach arbitrary client
+                    relays behind NAT.
+                  </span>
                 </li>
                 <li className="flex gap-3 text-gray-700 items-start">
                   <span className="mt-1 w-5 h-5 rounded-full bg-orange-100 text-orange-600 text-xs font-bold flex items-center justify-center">
@@ -322,7 +379,7 @@ Tunnel created: https://app-123.rpc.ag/`}
 
         <footer className="bg-white border-t border-gray-200 py-12">
           <div className="max-w-7xl mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold text-gray-900 mb-6">Ready to share your localhost?</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">Install and explore the Grip alpha</h2>
             <div className="flex justify-center mb-12">
               <a
                 href="https://github.com/rpc-ag/grip"
