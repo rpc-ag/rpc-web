@@ -221,7 +221,7 @@ export default function GripPage() {
             </div>
             <CodeBlock
               language="Install with Cargo"
-              code="cargo install --git https://github.com/rpc-ag/grip --bin grip\ngrip --help"
+              code="cargo install --git https://github.com/rpc-ag/grip grip --bin grip --locked\ngrip --help"
             />
             <div className="mt-8 grid md:grid-cols-2 gap-6">
               <div className="rounded-xl border border-gray-200 p-6">
