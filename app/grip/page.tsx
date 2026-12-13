@@ -374,6 +374,15 @@ $ grip http 3000`}
                 </li>
                 <li className="flex gap-3 text-gray-700 items-start">
                   <span className="mt-1 w-5 h-5 rounded-full bg-orange-100 text-orange-600 text-xs font-bold flex items-center justify-center">
+                    !
+                  </span>
+                  <span>
+                    gRPC uses HTTP/2 and is supported when the upstream accepts h2c. Cloudflare proxying also requires
+                    the zone&apos;s gRPC setting to be enabled.
+                  </span>
+                </li>
+                <li className="flex gap-3 text-gray-700 items-start">
+                  <span className="mt-1 w-5 h-5 rounded-full bg-orange-100 text-orange-600 text-xs font-bold flex items-center justify-center">
                     ✓
                   </span>
                   <span>
